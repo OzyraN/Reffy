@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    namespace 'app.refboard'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.refboard'
+        minSdk 29
+        targetSdk 34
+        versionCode 11
+        versionName '11.0'
+    }
+
+    signingConfigs {
+        debug {
+            // Si no hay una clave propia en app/, se usa la de Android por defecto
+            if (file('debug.keystore').exists()) {
+                storeFile file('debug.keystore')
+            }
+        }
+    }
+}
+
+// Fuentes de Google Fonts: se descargan al compilar y quedan dentro del APK
+def fonts = [
+    'spacegrotesk/SpaceGrotesk%5Bwght%5D.ttf': 'grotesk.ttf',
+    'doto/Doto%5BROND,wght%5D.ttf': 'doto.ttf'
+]
+
+fonts.each { path, name ->
+    def target = file("src/main/assets/$name")
+    if (!target.exists()) {
+        def url = new URL("https://raw.githubusercontent.com/google/fonts/main/ofl/$path")
+        url.withInputStream { input -> target.withOutputStream { it << input } }
+    }
+}

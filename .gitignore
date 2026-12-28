@@ -1,0 +1,12 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+*.apk
+*.aab
+*.keystore
+*.jks
+app/src/main/assets/grotesk.ttf
+app/src/main/assets/doto.ttf
