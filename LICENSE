@@ -1,0 +1,33 @@
+Reffy License, version 1.1
+Copyright (c) 2026 OzyraN
+
+1. Permission. You may use, copy, modify and share this project free of charge,
+under the conditions below. What you create with the app is yours.
+
+2. Conditions when you distribute it, modified or not:
+  a) include this license and keep the copyright notices;
+  b) make the complete source code of what you distribute publicly available,
+     under this same license;
+  c) state clearly what you changed;
+  d) give modified versions a different name and icon, and do not suggest that
+     OzyraN made or endorses them. Crediting Reffy as the origin is required.
+
+3. Prohibited. You may not use this project, or any part or derivative of it, to:
+  a) create or distribute malware, spyware, ransomware, backdoors or miners;
+  b) collect, send or sell user data without clear, informed consent;
+  c) add hidden behavior, deceptive installers or unwanted advertising;
+  d) phish, scam, impersonate others or carry out any unlawful activity;
+  e) sell, rent or paywall it without written permission from OzyraN.
+
+4. Contributions sent to the official repository are licensed under these terms,
+and OzyraN may use and relicense them.
+
+5. The Reffy name, icon and artwork may only be used in unmodified copies and to
+refer to the original project.
+
+6. Third-party components keep their own licenses (THIRD_PARTY_NOTICES.md).
+
+7. No warranty. The project is provided "as is". To the extent the law allows,
+OzyraN is not liable for any damage or data loss arising from it.
+
+8. Breaking these terms ends your permissions automatically.
