@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/ReffyBanner.jpeg" width="100%" alt="Reffy banner"></p>
+<p align="center"><img src="docs/ReffyBannerEN.jpeg" width="100%" alt="Reffy banner"></p>
 
 <p align="center">
   <a href="https://github.com/OzyraN/Reffy"><img src="https://img.shields.io/badge/Android-app-3DDC84?logo=android&logoColor=white" alt="Android app"></a>
@@ -15,7 +15,7 @@
 
 Your reference desk on your phone. Reffy is an Android app for gathering images, arranging them on a free canvas and annotating on top, with a modern interface made for fingers or a stylus. Made by **OzyraN**.
 
-<p align="center"><img src="docs/Reffy1.jpeg" width="600" alt="Reffy"></p>
+<p align="center"><img src="docs/Reffy1EN.jpeg" width="600" alt="Reffy"></p>
 
 ## Features
 

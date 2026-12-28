@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/ReffyBanner.jpeg" width="100%" alt="Reffy banner"></p>
+<p align="center"><img src="docs/ReffyBannerJP.jpeg" width="100%" alt="Reffy banner"></p>
 
 <p align="center">
   <a href="https://github.com/OzyraN/Reffy"><img src="https://img.shields.io/badge/Android-app-3DDC84?logo=android&logoColor=white" alt="Android app"></a>
@@ -15,7 +15,7 @@
 
 スマホの中の資料用デスク。Reffyは、画像を集めて自由なキャンバスに並べ、上から書き込めるAndroidアプリです。指でもスタイラスでも使いやすいモダンな画面です。制作：**OzyraN**
 
-<p align="center"><img src="docs/Reffy1.jpeg" width="600" alt="Reffy"></p>
+<p align="center"><img src="docs/Reffy1JP.jpeg" width="600" alt="Reffy"></p>
 
 ## 機能
 
