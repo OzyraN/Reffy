@@ -84,13 +84,25 @@ function setMode(m) {
   for (const b of byId('bar').children) b.classList.toggle('on', !!mode && b.dataset.m == mode);
   draw();
 }
+let barStyle;
+// Avisa a Android qué color tienen las barras del sistema
+function syncBars() {
+  if (!window.Android?.setBars) return;
+  const light = boardId ? prefs.bg == '#e9e9ec' : prefs.theme == 'light';
+  const color = boardId ? prefs.bg : light ? '#d5d8de' : '#0c0c0e';
+  if (barStyle == light + color) return;
+  barStyle = light + color;
+  Android.setBars(light, color);
+}
 function renderSelectionBar() {
-  const k = mode + [...selection] + prefs.col;
+  syncBars();
+  const k = mode + [...selection] + prefs.col + prefs.br;
   if (k == barKey) return;
   barKey = k;
   const sb = byId('sb'),
     a = selectedItems();
   sb.innerHTML = '';
+  sb.classList.toggle('pen', mode == 'pen' && !a.length);
   sb.hidden = !a.length && mode != 'pen';
   const colors = () =>
     ['#ff3d9a', '#9d7bff', '#14d9d6', '#ffc53d', '#ffffff', '#111111'].forEach((col) =>
@@ -110,7 +122,10 @@ function renderSelectionBar() {
       ),
     );
   if (!a.length) {
-    if (mode == 'pen') colors();
+    if (mode == 'pen') {
+      penOptions();
+      colors();
+    }
     return;
   }
   if (a.length == 1 && a[0].t == 'txt')
@@ -185,7 +200,7 @@ function applyPreferences() {
   }
   document.body.dataset.theme = prefs.theme;
   document.documentElement.style.setProperty('--z', prefs.ui || 1);
-  for (const b of document.querySelectorAll('[data-k=ui],[data-k=theme],[data-k=lang]'))
+  for (const b of document.querySelectorAll('[data-k=ui],[data-k=theme],[data-k=lang],[data-k=snd]'))
     b.classList.toggle('on', b.dataset.v == (prefs[b.dataset.k] || '1'));
   document.body.dataset.pos = prefs.pos || 'b';
   document.documentElement.style.setProperty('--a', prefs.a);

@@ -41,6 +41,9 @@ function boundingBox(a) {
 }
 let prefs = {
   lang: 'en',
+  snd: 'on',
+  br: 'pen',
+  folders: [],
     bg: '#101011',
     grid: 'dots',
     a: '#9d7bff',
@@ -107,6 +110,7 @@ function draw() {
         o.p.map(([x, y, p]) => [x * o.w, y * o.h, p]),
         o.lw,
         o.col || '#e8a33d',
+        o.br,
       );
     ctx.restore();
   }
@@ -115,6 +119,7 @@ function draw() {
       gesture.p.map((q) => [q.x, q.y, q.p]),
       prefs.w / z,
       prefs.col,
+      prefs.br,
     );
   ctx.lineWidth = 1.5 / z;
   ctx.strokeStyle = ctx.fillStyle = prefs.a;
@@ -129,9 +134,25 @@ function draw() {
     ctx.strokeRect(gesture.a.x, gesture.a.y, gesture.b.x - gesture.a.x, gesture.b.y - gesture.a.y);
   if (!exporting) renderSelectionBar();
 }
-function drawStroke(p, lw, col) {
+function drawStroke(p, lw, col, brush) {
+  ctx.save();
   ctx.strokeStyle = col;
-  ctx.lineCap = 'round';
+  ctx.lineCap = ctx.lineJoin = 'round';
+  // Marcador y punteado van en un solo trazado para que no se encimen los tramos
+  if (brush == 'marker' || brush == 'dash') {
+    if (brush == 'marker') ctx.globalAlpha *= 0.4;
+    else ctx.setLineDash([lw * 2, lw * 2]);
+    ctx.lineWidth = lw * (brush == 'marker' ? 3.5 : 1);
+    ctx.beginPath();
+    for (const [x, y] of p) ctx.lineTo(x, y);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+  if (brush == 'neon') {
+    ctx.shadowColor = col;
+    ctx.shadowBlur = 14;
+  }
   for (let i = 1; i < p.length; i++) {
     ctx.lineWidth = lw * (0.3 + (1.4 * ((p[i][2] ?? 0.5) + (p[i - 1][2] ?? 0.5))) / 2);
     ctx.beginPath();
@@ -139,6 +160,7 @@ function drawStroke(p, lw, col) {
     ctx.lineTo(p[i][0], p[i][1]);
     ctx.stroke();
   }
+  ctx.restore();
 }
 function isNearStroke(o, w) {
   const r = 14 / view.z + (o.lw || 0),

@@ -38,6 +38,7 @@ async function saveBoard() {
         {
           id: boardId,
           name: boardName,
+          folder: boardFolder,
           t: Date.now(),
           look: prefs.bg + prefs.grid,
           thumb: th.toDataURL('image/jpeg', 0.7),
@@ -61,6 +62,9 @@ async function openBoard(p) {
     }
   boardId = p.id;
   boardName = p.name;
+  boardFolder = p.folder || '';
+  byId('focus').hidden = false;
+  playSound('load');
   byId('back').textContent = '‹ ' + p.name.slice(0, 28);
   byId('sv').textContent = tr('Saved ✓');
   items = p.items;
@@ -123,14 +127,18 @@ async function renderThumbnail(p) {
 async function goHome() {
   if (boardId) await saveBoard();
   boardId = null;
+  byId('focus').hidden = true;
+  document.body.classList.remove('focus');
   byId('cfg').hidden = byId('ed').hidden = true;
   byId('home').hidden = false;
+  syncBars();
   byId('new').onclick = () =>
     showDialog('New board', 'Give it a name.', 'Create', tr('Untitled'), async (n) => {
       await openBoard({
         id: ++uid,
         name: n || tr('Untitled'),
         items: [],
+        folder,
         view: {
           x: 0,
           y: 0,
@@ -169,20 +177,11 @@ async function goHome() {
   navigator.storage
     ?.estimate?.()
     .then((e) => (byId('mb').textContent = (e.usage / 1048576).toFixed(1)));
-  const last = all[0],
-    c0 = byId('cont');
-  c0.hidden = !last;
-  if (last) {
-    c0.style.backgroundImage = last.thumb ? `url(${last.thumb})` : '';
-    c0.innerHTML = '<small style="color:#fff">' + tr('Continue') + '</small><strong></strong>';
-    c0.querySelector('strong').textContent = last.name;
-    c0.onclick = () => openBoard(last);
-  }
   const show = () => {
     const l = byId('list');
     l.innerHTML = '';
     for (const p of all.filter((p) =>
-      p.name.toLowerCase().includes(byId('q').value.toLowerCase()),
+      (!folder || p.folder == folder) && p.name.toLowerCase().includes(byId('q').value.toLowerCase()),
     )) {
       const d = document.createElement('div');
       d.className = 'p';
@@ -212,11 +211,13 @@ async function goHome() {
             goHome();
           },
         );
+      if (prefs.folders.length) d.append(folderSelect(p));
       l.append(d);
     }
     if (!l.children.length) l.innerHTML = `<small>${tr('No boards here yet.')}</small>`;
   };
   byId('q').oninput = show;
+  renderFolders(all);
   show();
 }
 byId('tabs').onclick = (e) => {
@@ -226,6 +227,7 @@ byId('tabs').onclick = (e) => {
   for (const b of byId('tabs').children) b.classList.toggle('on', b == el);
   byId('pp').hidden = t != 'pp';
   byId('pi').hidden = t != 'pi';
+  byId('pc').hidden = t != 'pc';
   byId('home').scrollTop = 0;
 };
 byId('back').onclick = goHome;

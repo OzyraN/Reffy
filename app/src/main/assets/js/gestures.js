@@ -207,6 +207,7 @@ canvas.onpointerup = canvas.onpointercancel = (e) => {
     items.push({
       id: ++uid,
       t: 'pen',
+        br: prefs.br,
       x,
       y,
       w: W,

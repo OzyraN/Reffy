@@ -26,7 +26,6 @@ function buildPanel() {
       ['none', 'None'],
     ]) +
     optionRow('Accent', 'a', [['#9d7bff'], ['#14d9d6'], ['#ff3d9a'], ['#f08c3a']]) +
-    sliderRow('Pen size', 'w', 1, 16, 1) +
     sliderRow('Stabilizer', 'stab', 0, 1, 0.05) +
     sliderRow('Dim while drawing', 'dim', 0, 0.8, 0.05);
 }
@@ -93,7 +92,7 @@ byId('wheel').onpointermove = (e) => {
   if (drag) pickColor(e);
 };
 byId('wheel').onpointerup = byId('wheel').onpointercancel = () => (drag = null);
-byId('zs').onclick = byId('th').onclick = byId('lg').onclick = (e) => {
+byId('zs').onclick = byId('th').onclick = byId('lg').onclick = byId('so').onclick = (e) => {
   const b = e.target.closest('button');
   if (b) {
     prefs[b.dataset.k] = b.dataset.v;
